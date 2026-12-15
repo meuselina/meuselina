@@ -3,7 +3,7 @@
 <img src="https://github.com/meuselina/meuselina/raw/main/media/banner-header.png" width="100%" alt="Hi, I'm Selina. Software Engineering @ CODE Berlin, AI agents and automation" />
 
 <a href="https://github.com/meuselina">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&pause=1200&color=2F5A3E&center=true&vCenter=true&width=640&lines=I+build+AI+agents+and+automations;Code+%C3%97+Design+%C3%97+Psychology;Head+of+Marketing+%40+mitJulia;Open+to+a+summer+2027+internship" alt="Typing SVG" />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&pause=1200&color=2F5A3E&center=true&vCenter=true&width=640&lines=I+build+AI+agents+and+automations;Code+%C3%97+Design+%C3%97+Psychology;I+train+and+ship+ML+models+with+PyTorch;Open+to+a+summer+2027+internship" alt="Typing SVG" />
 </a>
 
 <p>
@@ -30,6 +30,7 @@ I build things that make complex information easier to understand, right where *
 
 <img src="https://github.com/meuselina/meuselina/raw/main/media/dot-pink.svg" height="10" alt="" /> &nbsp;Started coding at 15 in an advanced computer science course at school<br/>
 <img src="https://github.com/meuselina/meuselina/raw/main/media/dot-pink.svg" height="10" alt="" /> &nbsp;Spent a year in **San Francisco**: AI & operations internship at a psychology coaching practice, au pair, and a **Stanford Continuing Studies** program in technology leadership<br/>
+<img src="https://github.com/meuselina/meuselina/raw/main/media/dot-pink.svg" height="10" alt="" /> &nbsp;Train computer vision models in **PyTorch** on an **NVIDIA DGX Spark** and ship them on-device (TensorFlow.js, Core ML)<br/>
 <img src="https://github.com/meuselina/meuselina/raw/main/media/dot-pink.svg" height="10" alt="" /> &nbsp;**2nd place** at the CODE Hackathon with Vibolingo<br/>
 <img src="https://github.com/meuselina/meuselina/raw/main/media/dot-pink.svg" height="10" alt="" /> &nbsp;German · English · Chinese (HSK 3)
 
@@ -43,8 +44,9 @@ I build things that make complex information easier to understand, right where *
       <br/><br/><a href="#aichitect">See the roadmap ↓</a>
     </td>
     <td width="50%" valign="top">
-      <h3><img src="https://github.com/meuselina/meuselina/raw/main/media/dot-pink.svg" height="12" alt="" /> Head of Marketing @ <a href="https://friseurtelefon.de">mitJulia</a></h3>
-      An AI receptionist that picks up the phone for hair salons. I own content strategy, video scripts and Meta Ads on our way to <b>1M ARR</b>.
+      <h3><img src="https://github.com/meuselina/meuselina/raw/main/media/dot-pink.svg" height="12" alt="" /> <a href="https://miraskin.netlify.app">mira</a>: AI skin analysis</h3>
+      I built the whole app and trained its acne detector myself: EfficientNet-B0 in PyTorch on an NVIDIA DGX Spark, F1 up from <b>0.37 to 0.58</b>. The model runs in the browser, so photos never leave the device.
+      <br/><br/><a href="#medics">See the overview ↓</a>
     </td>
   </tr>
   <tr>
@@ -86,6 +88,7 @@ Group project at CODE University (Group 23, with Mario, Larissa and Nikolas). An
 
 <img src="https://github.com/meuselina/meuselina/raw/main/media/dot-pink.svg" height="10" alt="" /> &nbsp;**Research first:** 18 interviews with 21 people and a survey with 37 answers led to seven insights, for example "Trust is the product" and "Custom reads as pricier, not better"<br/>
 <img src="https://github.com/meuselina/meuselina/raw/main/media/dot-pink.svg" height="10" alt="" /> &nbsp;**Model with guardrails:** a three-photo pipeline with clinical image filters, the ABCD rule and the 7-point checklist, and a multi-view ConvNeXt. Low confidence becomes "uncertain", red flags send you to a dermatologist<br/>
+<img src="https://github.com/meuselina/meuselina/raw/main/media/dot-pink.svg" height="10" alt="" /> &nbsp;**Trained, not just planned:** I fine-tuned an EfficientNet-B0 (PyTorch, timm) on 1,204 clinical images (ACNE04) and our own annotated selfies (75 photos, 24 people, 259 lesions), tested on people it had never seen. F1 went from 0.37 to 0.58. A classifier on about 33,000 dermatology images reaches AUC 0.97 on clinical photos. The model is converted to TensorFlow.js for the web and Core ML for iOS, with matching outputs<br/>
 <img src="https://github.com/meuselina/meuselina/raw/main/media/dot-pink.svg" height="10" alt="" /> &nbsp;**Fair by design:** balanced sampling over skin tones, every metric split by Fitzpatrick skin type, and a biopsy-proven test set kept untouched<br/>
 <img src="https://github.com/meuselina/meuselina/raw/main/media/dot-pink.svg" height="10" alt="" /> &nbsp;**Safe formula:** allergies and reactions become a never-in-your-formula list, actives stay within EU limits and conflicting combinations are blocked
 
@@ -100,10 +103,13 @@ Group project at CODE University (Group 23, with Mario, Larissa and Nikolas). An
 ## <img src="https://github.com/meuselina/meuselina/raw/main/media/bears/bear02.png" height="44" align="middle" alt="" /> Tech stack
 
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=python,java,js,ts,html,css,mysql,git,github,githubactions,vscode,cloudflare&perline=12" alt="Tech stack" />
+  <img src="https://skillicons.dev/icons?i=python,pytorch,sklearn,tensorflow,java,js,ts,html,css,mysql,git,github,githubactions,vscode,cloudflare&perline=15" alt="Tech stack" />
 </p>
 
 <p align="center">
+  <img src="https://img.shields.io/badge/NVIDIA-DGX%20Spark%20%C2%B7%20CUDA-173D30?style=for-the-badge&logo=nvidia&logoColor=white&labelColor=0F2A20" alt="NVIDIA DGX Spark, CUDA" />
+  <img src="https://img.shields.io/badge/Core%20ML-iOS-1E4A3B?style=for-the-badge&logo=apple&logoColor=white&labelColor=0F2A20" alt="Core ML" />
+  <img src="https://img.shields.io/badge/ESP32-MicroPython-2F5A3E?style=for-the-badge&logo=espressif&logoColor=white&labelColor=0F2A20" alt="ESP32, MicroPython" />
   <img src="https://img.shields.io/badge/Claude-LLM%20Agents-173D30?style=for-the-badge&logo=claude&logoColor=white&labelColor=0F2A20" alt="Claude" />
   <img src="https://img.shields.io/badge/AutoCAD-DWG-1E4A3B?style=for-the-badge&logo=autocad&logoColor=white&labelColor=0F2A20" alt="AutoCAD" />
   <img src="https://img.shields.io/badge/V--Ray-Rendering-2F5A3E?style=for-the-badge&labelColor=0F2A20" alt="V-Ray" />
@@ -138,6 +144,22 @@ Group project at CODE University (Group 23, with Mario, Larissa and Nikolas). An
       <img src="https://img.shields.io/badge/HTML-173D30?style=flat-square&logo=html5&logoColor=white" alt="HTML" />
       <img src="https://img.shields.io/badge/CSS-1E4A3B?style=flat-square&logo=css&logoColor=white" alt="CSS" />
       <img src="https://img.shields.io/badge/JavaScript-2F5A3E?style=flat-square&logo=javascript&logoColor=white" alt="JavaScript" />
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3><img src="https://github.com/meuselina/meuselina/raw/main/media/dot-pink.svg" height="12" alt="" /> <a href="https://github.com/meuselina/I-love-clouds">SkyClass: cloud classification</a></h3>
+      Hackathon team project. I fine-tuned DINOv2-B and ConvNeXt-S on an NVIDIA DGX Spark with label cleaning and pseudo-labels (best single model 94.8% out-of-fold accuracy) and tuned the ensemble on leak-free folds: 89.95% macro-F1 on the hidden test set.<br/><br/>
+      <img src="https://img.shields.io/badge/PyTorch-173D30?style=flat-square&logo=pytorch&logoColor=white" alt="PyTorch" />
+      <img src="https://img.shields.io/badge/DINOv2%20%C2%B7%20ConvNeXt-1E4A3B?style=flat-square" alt="DINOv2, ConvNeXt" />
+      <img src="https://img.shields.io/badge/CUDA-2F5A3E?style=flat-square&logo=nvidia&logoColor=white" alt="CUDA" />
+    </td>
+    <td width="50%" valign="top">
+      <h3><img src="https://github.com/meuselina/meuselina/raw/main/media/dot-pink.svg" height="12" alt="" /> <a href="https://github.com/meuselina/hair-clip">Pixel display hair clip</a></h3>
+      A wearable ESP32-S3 display that shows scrolling text and little animations. Runs MicroPython with my own framework-free HTTP server and JSON REST API, controlled from a phone web app.<br/><br/>
+      <img src="https://img.shields.io/badge/ESP32--S3-3E6B4F?style=flat-square&logo=espressif&logoColor=white" alt="ESP32-S3" />
+      <img src="https://img.shields.io/badge/MicroPython-173D30?style=flat-square&logo=micropython&logoColor=white" alt="MicroPython" />
+      <img src="https://img.shields.io/badge/REST%20API-1E4A3B?style=flat-square" alt="REST API" />
     </td>
   </tr>
   <tr>
@@ -182,7 +204,7 @@ Group project at CODE University (Group 23, with Mario, Larissa and Nikolas). An
 
 ## <img src="https://github.com/meuselina/meuselina/raw/main/media/bears/bear12.png" height="44" align="middle" alt="" /> Let's connect
 
-I'm looking for a **summer 2027 internship** (free from May to September) in **AI engineering or full stack**, ideally at an early-stage startup where I can ship real things. If that sounds like your team, I'd love to hear from you.
+I'm looking for a **summer 2027 internship** (free from May to September) in **machine learning, AI engineering or full stack**, ideally at an early-stage startup where I can ship real things. If that sounds like your team, I'd love to hear from you.
 
 <p align="center">
   <a href="https://selinameusel.com"><img src="https://img.shields.io/badge/Portfolio-3E6B4F?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Portfolio" /></a>
