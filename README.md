@@ -45,8 +45,8 @@ I build things that make complex information easier to understand, right where *
     </td>
     <td width="50%" valign="top">
       <h3><img src="https://github.com/meuselina/meuselina/raw/main/media/dot-pink.svg" height="12" alt="" /> <a href="https://miraskin.netlify.app">mira</a>: AI skin analysis</h3>
-      I built the whole app and trained its acne detector myself: EfficientNet-B0 in PyTorch on an NVIDIA DGX Spark, F1 up from <b>0.37 to 0.58</b>. The model runs in the browser, so photos never leave the device.
-      <br/><br/><a href="#medics">See the overview ↓</a>
+      A skin check that finds products you can already buy and explains every pick. I built the whole app and trained its spot detector in PyTorch on an NVIDIA DGX Spark: F1 <b>0.58 instead of 0.37</b> for the rule-based version. It runs in the browser, so photos never leave the device.
+      <br/><br/><a href="#mira">See the overview ↓</a>
     </td>
   </tr>
   <tr>
@@ -76,28 +76,32 @@ An 11 stage pipeline that turns an architect's plans into a millimetre accurate 
 <img src="https://github.com/meuselina/meuselina/raw/main/media/dot-pink.svg" height="10" alt="" /> &nbsp;**Selective rebuild:** change a wall color and only the stages that depend on it run again<br/>
 <img src="https://github.com/meuselina/meuselina/raw/main/media/dot-pink.svg" height="10" alt="" /> &nbsp;**Verified geometry:** the model is measured back to 2D and compared with the plan, max deviation 0.3 mm on the sample house
 
-<a id="medics"></a>
+<a id="mira"></a>
 
-## <img src="https://github.com/meuselina/meuselina/raw/main/media/bears/bear07.png" height="44" align="middle" alt="" /> Medics: a skin analysis that explains itself
+## <img src="https://github.com/meuselina/meuselina/raw/main/media/bears/bear07.png" height="44" align="middle" alt="" /> mira: know your skin, buy what fits
 
-Group project at CODE University (Group 23, with Mario, Larissa and Nikolas). An app that reads your skin from three guided photos and a short quiz, explains in plain words what it sees, and suggests one safety-checked cream made by a certified lab. The code lives in a private group repo, so here is the overview instead.
+An app that reads your skin from three guided photos and a short quiz, explains in plain words what it sees, and builds a simple routine from products you can already buy. **[Try it live](https://miraskin.netlify.app)**, it also works with example photos.
+
+It is our group project at CODE University (team Medics, with Mario, Larissa, Nikolas and Romina). I built the app and did the machine learning. The repo is private because the models learned from our own selfies, so here is the overview instead.
 
 <p align="center">
-  <img src="https://github.com/meuselina/meuselina/raw/main/media/medics-overview-poster.png" width="100%" alt="Medics overview: ten steps from three photos to one safety-checked cream" />
+  <img src="https://github.com/meuselina/meuselina/raw/main/media/mira-overview-poster.png" width="100%" alt="mira overview: research insights, nine steps from three photos to one routine, spot detection results and limits" />
 </p>
 
-<img src="https://github.com/meuselina/meuselina/raw/main/media/dot-pink.svg" height="10" alt="" /> &nbsp;**Research first:** 18 interviews with 21 people and a survey with 37 answers led to seven insights, for example "Trust is the product" and "Custom reads as pricier, not better"<br/>
-<img src="https://github.com/meuselina/meuselina/raw/main/media/dot-pink.svg" height="10" alt="" /> &nbsp;**Model with guardrails:** a three-photo pipeline with clinical image filters, the ABCD rule and the 7-point checklist, and a multi-view ConvNeXt. Low confidence becomes "uncertain", red flags send you to a dermatologist<br/>
-<img src="https://github.com/meuselina/meuselina/raw/main/media/dot-pink.svg" height="10" alt="" /> &nbsp;**Trained, not just planned:** I fine-tuned an EfficientNet-B0 (PyTorch, timm) on 1,204 clinical images (ACNE04) and our own annotated selfies (75 photos, 24 people, 259 lesions), tested on people it had never seen. F1 went from 0.37 to 0.58. A classifier on about 33,000 dermatology images reaches AUC 0.97 on clinical photos. The model is converted to TensorFlow.js for the web and Core ML for iOS, with matching outputs<br/>
-<img src="https://github.com/meuselina/meuselina/raw/main/media/dot-pink.svg" height="10" alt="" /> &nbsp;**Fair by design:** balanced sampling over skin tones, every metric split by Fitzpatrick skin type, and a biopsy-proven test set kept untouched<br/>
-<img src="https://github.com/meuselina/meuselina/raw/main/media/dot-pink.svg" height="10" alt="" /> &nbsp;**Safe formula:** allergies and reactions become a never-in-your-formula list, actives stay within EU limits and conflicting combinations are blocked
+<img src="https://github.com/meuselina/meuselina/raw/main/media/dot-pink.svg" height="10" alt="" /> &nbsp;**Research first:** 18 interviews with 21 people and a survey with 37 answers. The two findings that shape the app: "Trust is the product" and "Custom reads as pricier, not better". mira explains every result and picks from 52 real products<br/>
+<img src="https://github.com/meuselina/meuselina/raw/main/media/dot-pink.svg" height="10" alt="" /> &nbsp;**Spot detector:** EfficientNet-B0 (PyTorch, timm), pretrained on 32,443 labelled spots in clinical photos (ACNE04), then fine-tuned on our own 75 selfies of 24 people<br/>
+<img src="https://github.com/meuselina/meuselina/raw/main/media/dot-pink.svg" height="10" alt="" /> &nbsp;**Measured on unseen people:** the live version finds 123 of 259 spots, the rule-based version found 74. F1 went from 0.37 to 0.58, with fewer false alarms (40 instead of 58)<br/>
+<img src="https://github.com/meuselina/meuselina/raw/main/media/dot-pink.svg" height="10" alt="" /> &nbsp;**A second network for darker skin:** trained with extra labelled photos from India (DermaCon-IN). You choose your shade yourself, because room light makes skin look darker than it is<br/>
+<img src="https://github.com/meuselina/meuselina/raw/main/media/dot-pink.svg" height="10" alt="" /> &nbsp;**On the device:** TensorFlow.js in the browser, checked against PyTorch. Core ML export is done, the iPhone app comes next<br/>
+<img src="https://github.com/meuselina/meuselina/raw/main/media/dot-pink.svg" height="10" alt="" /> &nbsp;**Honest limits:** it still misses about half of the spots, and only one person in our own data has very dark skin. A second model scored AUC 0.97 on clinical photos but only 0.63 on selfies, so it stayed out of the app. mira is a cosmetic check, not a diagnosis
 
 <details>
-<summary><b>The app prototype (36 screens)</b></summary>
+<summary><b>The app, screen by screen</b></summary>
 <br/>
 <p align="center">
-  <img src="https://github.com/meuselina/meuselina/raw/main/media/medics-app-screens.png" width="90%" alt="mira app prototype screens: welcome, photo guide, camera, results, safety profile, ingredients, formula, order" />
+  <img src="https://github.com/meuselina/meuselina/raw/main/media/mira-app-screens.png" width="90%" alt="mira app screens with example data: start, skin scan, skin tone, goals, results, routine, shelf scan, profile" />
 </p>
+<p align="center"><sub>Example data, no real photos. Shelf recognition is still simulated.</sub></p>
 </details>
 
 ## <img src="https://github.com/meuselina/meuselina/raw/main/media/bears/bear02.png" height="44" align="middle" alt="" /> Tech stack
@@ -121,12 +125,13 @@ Group project at CODE University (Group 23, with Mario, Larissa and Nikolas). An
 <table>
   <tr>
     <td colspan="2" valign="top">
-      <h3><img src="https://github.com/meuselina/meuselina/raw/main/media/dot-pink.svg" height="12" alt="" /> <a href="#medics">Medics</a></h3>
-      AI skin analysis from three photos that explains what it sees and suggests one safety-checked cream. Group project at CODE University, with user research, a 36-screen app prototype and a skin analysis pipeline in Python. <a href="#medics">See the overview ↓</a><br/><br/>
+      <h3><img src="https://github.com/meuselina/meuselina/raw/main/media/dot-pink.svg" height="12" alt="" /> <a href="#mira">mira</a></h3>
+      AI skin check from three photos that explains what it sees and recommends products you can already buy. Group project at CODE University, with user research, a live web app and my own spot detection network. <a href="#mira">See the overview ↓</a><br/><br/>
+      <a href="https://miraskin.netlify.app"><img src="https://img.shields.io/badge/Live%20demo-3E6B4F?style=flat-square&logo=netlify&logoColor=white" alt="Live demo" /></a>
       <img src="https://img.shields.io/badge/Python-173D30?style=flat-square&logo=python&logoColor=white" alt="Python" />
       <img src="https://img.shields.io/badge/PyTorch-1E4A3B?style=flat-square&logo=pytorch&logoColor=white" alt="PyTorch" />
-      <img src="https://img.shields.io/badge/OpenCV-2F5A3E?style=flat-square&logo=opencv&logoColor=white" alt="OpenCV" />
-      <img src="https://img.shields.io/badge/Prototype-HTML%20%2F%20JS-3E6B4F?style=flat-square&labelColor=0F2A20" alt="Prototype" />
+      <img src="https://img.shields.io/badge/TensorFlow.js-2F5A3E?style=flat-square&logo=tensorflow&logoColor=white" alt="TensorFlow.js" />
+      <img src="https://img.shields.io/badge/JavaScript-173D30?style=flat-square&logo=javascript&logoColor=white" alt="JavaScript" />
     </td>
   </tr>
   <tr>
